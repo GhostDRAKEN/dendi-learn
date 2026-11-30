@@ -16,8 +16,12 @@ export function hasLinguisticValue(value: unknown): value is string {
   return typeof value === 'string' && value.trim() !== '' && !/\bN\/A\b/i.test(value)
 }
 
-export function isLearningWord(mot: { fr: unknown; dendi: unknown }) {
-  return hasLinguisticValue(mot.fr) && hasLinguisticValue(mot.dendi)
+export function isLearningWord(mot: { id?: unknown; fr: unknown; dendi: unknown }) {
+  // Temporarily suspend unverified words from learning.
+  return mot.id !== 50 &&
+    mot.id !== 53 &&
+    hasLinguisticValue(mot.fr) &&
+    hasLinguisticValue(mot.dendi)
 }
 
 export function getLearningWords<T extends { fr: unknown; dendi: unknown }>(mots: readonly T[]): T[] {
