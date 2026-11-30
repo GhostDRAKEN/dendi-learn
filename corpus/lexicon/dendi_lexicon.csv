@@ -26,12 +26,12 @@ word_id,fr,dendi,phonetique,categorie,niveau,variant_region,source,linguistic_va
 27,Demain,Suba,Souba,temps__repere,debutant,,,,,false,[],present,true,1
 28,Avant-hier,Bifó,Bifo,temps__repere,debutant,,,,,false,[],present,true,1
 29,Après-demain,Suba sí,Souba si,temps__repere,debutant,,,,,false,[],present,true,1
-30,Lundi,Litɛni,Litèni,temps__semaine,intermediaire,,,,,false,[],present,false,0
+30,Lundi,atɛnin,aténin,temps__semaine,intermediaire,,,,,false,[],present,false,0
 31,Mardi,Talata,Talata,temps__semaine,intermediaire,,,,,false,[],present,false,0
 32,Mercredi,Làaruba,Laar-rouba,temps__semaine,intermediaire,,,,,false,[],present,false,0
 33,Jeudi,Làamisi,Laamisi,temps__semaine,intermediaire,,,,,false,[],present,false,0
 34,Vendredi,Àruzuma,Arou-zouma,temps__semaine,intermediaire,,,,,false,[],present,false,0
-35,Samedi,Asiibi,Acibi,temps__semaine,intermediaire,,,,,false,[],present,false,0
+35,Samedi,Asiibiti,assibiti,temps__semaine,intermediaire,,,,,false,[],present,false,0
 36,Dimanche,Lahadi,Lahadi,temps__semaine,intermediaire,,,,,false,[],present,false,0
 37,Janvier,Dundumaha,Doun-dou-maha,temps__mois,intermediaire,,,,,false,[],present,false,0
 38,Février,Dambaha,Dambaha,temps__mois,intermediaire,,,,,false,[],present,false,0
@@ -45,7 +45,7 @@ word_id,fr,dendi,phonetique,categorie,niveau,variant_region,source,linguistic_va
 46,octobre,Bunnɔaha,Boun-noaha,temps__mois,intermediaire,,,,,false,[],present,false,0
 47,Novembre,Kɔɔkaha,Koukaha,temps__mois,intermediaire,,,,,false,[],present,false,0
 48,Décembre,Fumtuha,Foumtouha,temps__mois,intermediaire,,,,,false,[],present,false,0
-49,La tête,Bonnò,Bonno,corps,avance,,,,,false,[],present,false,0
+49,La tête,Bòn,Bôn,corps,avance,,,,,false,[],present,false,0
 50,Le cerveau,Bonnò-lòomì/Bonnò-lòopî,Bonno-loomi/Boon-loopi,corps,avance,,,,,true,"[""possible_variant_separator""]",present,false,0
 51,Les cheveux,Hamini yo,Hamini yo,corps,avance,,,,,false,[],present,false,0
 52,le cou,Jindè,Jinde,corps,avance,,,,,false,[],present,false,0

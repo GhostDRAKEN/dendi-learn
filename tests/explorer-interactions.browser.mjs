@@ -106,9 +106,9 @@ async function checkSearch(page, item) {
   assert.equal(await main.locator('.mot-card').count(), 0)
   assert.equal(await page.getByRole('heading', { name: 'Explorer par thème' }).count(), 1)
 
-  await search.fill('LITƐNI')
+  await search.fill('ATƐNIN')
   assert.equal(await options.count(), 1)
-  assert.match(await options.first().innerText(), /Lundi[\s\S]*Litɛni/)
+  assert.match(await options.first().innerText(), /Lundi[\s\S]*atɛnin/)
   await assertWithinViewport(list)
   assert.ok((await options.first().boundingBox()).height >= 44)
   if (item.touch) await options.first().tap()
@@ -116,8 +116,8 @@ async function checkSearch(page, item) {
   await focusIs(search)
   assert.equal(await search.inputValue(), 'Lundi')
   await noOptions(page, search)
-  await search.fill('Litèni') // Keep the existing phonetic spelling and accents.
-  assert.match(await options.first().innerText(), /Litɛni/)
+  await search.fill('aténin') // Verify the updated phonetic form with its accent.
+  assert.match(await options.first().innerText(), /atɛnin/)
   await search.fill('De rien')
   await empty.waitFor()
   await noOptions(page, search)

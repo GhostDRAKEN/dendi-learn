@@ -5,7 +5,7 @@
   "source_files": [
     {
       "path": "docs/data/dendi-content-audit.csv",
-      "sha256": "a0339c5af0312ac434462090fb3c6320392819af6c222ae9272d1733212dc8b0"
+      "sha256": "669f9e8e307312612e256ceb8068b584a9489c3521ed1b401a2ee07d90df06fe"
     },
     {
       "path": "docs/data/pronunciation-pilot.csv",

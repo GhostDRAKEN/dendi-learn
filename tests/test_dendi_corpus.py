@@ -239,8 +239,8 @@ class LexicalBaselineTests(unittest.TestCase):
         cls.lookup = baseline.LexicalBaseline.from_jsonl()
 
     def test_exact_casefold_articles_and_original_forms(self):
-        self.assertEqual(self.lookup.lookup('Lundi')['translations'], ['Litɛni'])
-        self.assertEqual(self.lookup.lookup('LUNDI')['translations'], ['Litɛni'])
+        self.assertEqual(self.lookup.lookup('Lundi')['translations'], ['atɛnin'])
+        self.assertEqual(self.lookup.lookup('LUNDI')['translations'], ['atɛnin'])
         self.assertEqual(self.lookup.lookup('nez')['translations'], ['Nuunin'])
         self.assertEqual(self.lookup.lookup('Nuunin', 'ddn-fr')['translations'], ['Le nez'])
 
@@ -264,7 +264,7 @@ class LexicalBaselineTests(unittest.TestCase):
         self.assertEqual(result['match_type'], 'fuzzy')
         self.assertTrue(result['is_fuzzy_suggestion'])
         self.assertEqual(result['translations'], self.lookup.lookup('Bonjour')['translations'])
-        self.assertEqual(self.lookup.lookup('Ludni')['translations'], ['Litɛni'])
+        self.assertEqual(self.lookup.lookup('Ludni')['translations'], ['atɛnin'])
         self.assertEqual(self.lookup.lookup('Bonjor', fuzzy=False)['translations'], [])
         for query in ['Bonjour tout le monde', 'qzxwwv', '', 'zz']:
             self.assertEqual(self.lookup.lookup(query)['translations'], [])

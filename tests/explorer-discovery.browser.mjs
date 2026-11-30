@@ -100,7 +100,7 @@ async function checkDiscovery(page, width, themeName) {
   await word(page, 'Lundi').waitFor()
   assert.equal(await search(page).inputValue(), 'Lundi')
   await count(page, /^0 \/ 1$/)
-  const option = page.getByRole('option', { name: /Lundi.*Litɛni/ })
+  const option = page.getByRole('option', { name: /Lundi.*atɛnin/ })
   await search(page).press('ArrowDown')
   await option.waitFor()
   await search(page).press('Enter')

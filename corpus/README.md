@@ -153,7 +153,7 @@ python experiments/lexical_translation_baseline.py Bonjour
 python experiments/lexical_translation_baseline.py Lundi
 python experiments/lexical_translation_baseline.py nez
 python experiments/lexical_translation_baseline.py Bonjor
-python experiments/lexical_translation_baseline.py Litɛni --direction ddn-fr
+python experiments/lexical_translation_baseline.py atɛnin --direction ddn-fr
 ```
 
 Le **baseline lexical** consulte le lexique complet, sans entraînement neuronal.
