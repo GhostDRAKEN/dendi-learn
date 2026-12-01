@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/server'
 import {
   buildCurriculum,
   getRecommendedLesson,
+  getLearningWords,
   isNiveauId,
   type CurriculumMot,
   type ProgressionMot,
@@ -25,7 +26,7 @@ export default async function ParcoursPage({
   if (motsError || !mots) {
     return (
       <main className="path-page">
-        <AppHeader />
+        <AppHeader page="parcours" />
         <section className="path-load-error" role="alert">
           <h2>Parcours indisponible</h2>
           <p>Impossible de charger les leçons pour le moment.</p>
@@ -55,7 +56,7 @@ export default async function ParcoursPage({
   if (!section || !recommendedLesson) {
     return (
       <main className="path-page">
-        <AppHeader />
+        <AppHeader page="parcours" />
         <section className="path-load-error" role="status">
           <h2>Aucune leçon disponible</h2>
           <p>Le parcours ne contient pas encore de mots pour ce niveau.</p>
@@ -66,13 +67,14 @@ export default async function ParcoursPage({
 
   return (
     <main className="path-page">
-      <AppHeader />
+      <AppHeader page="parcours" />
       <ParcoursOverview
         section={section}
-        progression={progression}
-        authenticated={Boolean(user)}
+        userId={user?.id ?? null}
         progressionAvailable={progressionAvailable}
         recommendedLesson={recommendedLesson}
+        nextSection={curriculum.slice(curriculum.indexOf(section) + 1).find(item => item.units.length > 0)?.id ?? null}
+        lexiconWordCount={getLearningWords(mots as CurriculumMot[]).length}
       />
     </main>
   )

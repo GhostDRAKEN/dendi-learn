@@ -1,0 +1,237 @@
+{
+  "1": {
+    "path": "/audio/dendi/ddn_001_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "2": {
+    "path": "/audio/dendi/ddn_002_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "5": {
+    "path": "/audio/dendi/ddn_005_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "6": {
+    "path": "/audio/dendi/ddn_006_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "7": {
+    "path": "/audio/dendi/ddn_007_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "8": {
+    "path": "/audio/dendi/ddn_008_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "11": {
+    "path": "/audio/dendi/ddn_011_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "12": {
+    "path": "/audio/dendi/ddn_012_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "13": {
+    "path": "/audio/dendi/ddn_013_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "14": {
+    "path": "/audio/dendi/ddn_014_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "17": {
+    "path": "/audio/dendi/ddn_017_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "18": {
+    "path": "/audio/dendi/ddn_018_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "19": {
+    "path": "/audio/dendi/ddn_019_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "21": {
+    "path": "/audio/dendi/ddn_021_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "22": {
+    "path": "/audio/dendi/ddn_022_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "23": {
+    "path": "/audio/dendi/ddn_023_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "24": {
+    "path": "/audio/dendi/ddn_024_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "25": {
+    "path": "/audio/dendi/ddn_025_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "26": {
+    "path": "/audio/dendi/ddn_026_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "27": {
+    "path": "/audio/dendi/ddn_027_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "28": {
+    "path": "/audio/dendi/ddn_028_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "29": {
+    "path": "/audio/dendi/ddn_029_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "30": {
+    "path": "/audio/dendi/ddn_030_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "31": {
+    "path": "/audio/dendi/ddn_031_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "32": {
+    "path": "/audio/dendi/ddn_032_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "33": {
+    "path": "/audio/dendi/ddn_033_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "34": {
+    "path": "/audio/dendi/ddn_034_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "35": {
+    "path": "/audio/dendi/ddn_035_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "36": {
+    "path": "/audio/dendi/ddn_036_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "49": {
+    "path": "/audio/dendi/ddn_049_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "51": {
+    "path": "/audio/dendi/ddn_051_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "52": {
+    "path": "/audio/dendi/ddn_052_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "54": {
+    "path": "/audio/dendi/ddn_054_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "59": {
+    "path": "/audio/dendi/ddn_059_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "60": {
+    "path": "/audio/dendi/ddn_060_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "61": {
+    "path": "/audio/dendi/ddn_061_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "62": {
+    "path": "/audio/dendi/ddn_062_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "63": {
+    "path": "/audio/dendi/ddn_063_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "65": {
+    "path": "/audio/dendi/ddn_065_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "66": {
+    "path": "/audio/dendi/ddn_066_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "69": {
+    "path": "/audio/dendi/ddn_069_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "188": {
+    "path": "/audio/dendi/ddn_188_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "189": {
+    "path": "/audio/dendi/ddn_189_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "190": {
+    "path": "/audio/dendi/ddn_190_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "191": {
+    "path": "/audio/dendi/ddn_191_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "192": {
+    "path": "/audio/dendi/ddn_192_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "193": {
+    "path": "/audio/dendi/ddn_193_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  }
+}

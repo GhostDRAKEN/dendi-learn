@@ -1,16 +1,28 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useSyncExternalStore } from 'react'
+import { useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
-  getLessonProgress,
-  getLessonStatus,
   NIVEAUX,
   type CurriculumLesson,
   type CurriculumSection,
-  type LessonStatus,
-  type ProgressionMot,
+  type NiveauId,
 } from '@/lib/curriculum'
+import {
+  getLessonProgressSnapshot,
+  getParcoursProgress,
+  getRecordedLessonState,
+  isLessonProgressPersistent,
+  parseLessonRecords,
+  subscribeToLessonProgress,
+  type LessonState,
+} from '@/lib/lesson-progress'
+import {
+  formatLessonCompletion,
+  getLessonSuggestionCopy,
+  getUnitToggleLabel,
+  lessonLabel,
+} from '@/lib/parcours-copy'
 
 const RESUME_KEY = 'dendi-guided-resume'
 
@@ -20,18 +32,10 @@ const LEVEL_LABELS = {
   avance: 'Avancé',
 }
 
-const STATUS_LABELS: Record<LessonStatus, string> = {
-  'a-decouvrir': 'À découvrir',
-  'en-cours': 'En cours',
-  'decouverte-complete': 'Découverte complète',
-  'maitrisee': 'Maîtrisée',
-}
-
-const STATUS_ICONS: Record<LessonStatus, string> = {
-  'a-decouvrir': '○',
-  'en-cours': '→',
-  'decouverte-complete': '◐',
-  'maitrisee': '✓',
+const STATUS_LABELS: Record<LessonState, string> = {
+  'not-started': 'Non commencée',
+  'in-progress': 'En cours',
+  'completed': 'Terminée',
 }
 
 function subscribeToResume(callback: () => void) {
@@ -58,83 +62,91 @@ function getResumeServerSnapshot() {
 
 export default function ParcoursOverview({
   section,
-  progression,
-  authenticated,
+  userId,
   progressionAvailable,
   recommendedLesson,
+  nextSection,
+  lexiconWordCount,
 }: {
   section: CurriculumSection
-  progression: ProgressionMot[]
-  authenticated: boolean
+  userId: string | null
   progressionAvailable: boolean
   recommendedLesson: CurriculumLesson
+  nextSection: NiveauId | null
+  lexiconWordCount: number
 }) {
   const [levelPickerOpen, setLevelPickerOpen] = useState(false)
   const [openUnitIds, setOpenUnitIds] = useState<Set<string>>(() => new Set())
+  const levelToggleRef = useRef<HTMLButtonElement>(null)
   const storedResumeId = useSyncExternalStore(
     subscribeToResume,
     getResumeSnapshot,
     getResumeServerSnapshot,
   )
+  const rawLessonProgress = useSyncExternalStore(
+    subscribeToLessonProgress,
+    () => getLessonProgressSnapshot(userId),
+    (): string | null => null,
+  )
+  const records = useMemo(() => parseLessonRecords(rawLessonProgress), [rawLessonProgress])
+  const progressReady = rawLessonProgress !== null
   const sectionLessons = section.units.flatMap((unit) => unit.lessons)
-  const localResume = !authenticated
-    ? sectionLessons.find((lesson) => lesson.id === storedResumeId)
-    : null
-  const lessonToContinue = localResume ?? recommendedLesson
+  const levelProgress = getParcoursProgress(section, records, userId ? null : storedResumeId, recommendedLesson.id)
+  const lessonToContinue = levelProgress.lesson
   const matchingUnitIndex = section.units.findIndex((unit) =>
-    unit.lessons.some((lesson) => lesson.id === lessonToContinue.id),
+    unit.lessons.some((lesson) => lesson.id === lessonToContinue?.id),
   )
   const activeUnitIndex = matchingUnitIndex >= 0 ? matchingUnitIndex : Math.max(0, section.units.length - 1)
-  const activeUnit = section.units[activeUnitIndex]
-  const masteredLessons = progressionAvailable
-    ? sectionLessons.filter((lesson) => getLessonStatus(lesson, progression) === 'maitrisee').length
-    : 0
-  const sectionWords = sectionLessons.flatMap((lesson) => lesson.mots)
-  const masteredWordIds = new Set(
-    progression.filter((item) => item.maitrise).map((item) => item.mot_id),
-  )
-  const masteredWords = sectionWords.filter((mot) => masteredWordIds.has(mot.id)).length
-  const lessonToContinueProgress = getLessonProgress(lessonToContinue, progression)
-  const continueLabel = localResume || (authenticated && lessonToContinueProgress.seen > 0)
-    ? 'Reprendre'
-    : 'Continuer'
-  const otherUnits = section.units.filter((_, unitIndex) => unitIndex !== activeUnitIndex)
-  const allUnitsOpen = otherUnits.length > 0 && otherUnits.every((unit) => openUnitIds.has(unit.id))
+  const isInProgress = lessonToContinue && getRecordedLessonState(records[lessonToContinue.id]) === 'in-progress'
+  const levelCompleted = progressReady && !lessonToContinue && levelProgress.total > 0
+  const continueLabel = levelCompleted
+    ? nextSection ? 'Découvrir le niveau suivant' : 'Explorer le lexique'
+    : isInProgress ? 'Repartir du début' : 'Commencer la leçon'
+  const continueHref = lessonToContinue
+    ? `/parcours/${lessonToContinue.id}`
+    : nextSection ? `/parcours?niveau=${nextSection}` : '/apprendre'
+  const suggestedLaterStart = progressReady && levelProgress.completed === 0 && lessonToContinue && !isInProgress
+    && lessonToContinue.id !== sectionLessons[0]?.id
+  const suggestionCopy = getLessonSuggestionCopy({
+    lessonId: lessonToContinue?.id ?? null,
+    resumeId: userId ? null : storedResumeId,
+    wordProgressLessonId: suggestedLaterStart && userId && progressionAvailable ? recommendedLesson.id : null,
+  })
 
-  const lessonStatus = (lesson: CurriculumLesson) => {
-    if (authenticated && !progressionAvailable) return null
-    if (!authenticated) return lesson.id === localResume?.id ? 'en-cours' : 'a-decouvrir'
-    return getLessonStatus(lesson, progression)
-  }
+  const lessonStatus = (lesson: CurriculumLesson) => getRecordedLessonState(records[lesson.id])
 
   const renderLessonList = (lessons: CurriculumLesson[]) => (
     <div className="path-lesson-list">
       {lessons.map((lesson) => {
         const status = lessonStatus(lesson)
-        const progress = getLessonProgress(lesson, progression)
-        const isRecommended = lesson.id === lessonToContinue.id
+        const stateLabel = progressReady ? STATUS_LABELS[status] : 'Chargement du suivi'
+        const rowClass = `path-lesson is-${status}`
+        const copy = (
+          <span className="path-lesson-copy">
+            <strong>
+              {status === 'completed' && (
+                <svg className="path-lesson-check" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4 10 4 4 8-8" /></svg>
+              )}
+              Leçon {lesson.index}
+            </strong>
+            <small>{lesson.mots.length} mots <span aria-hidden="true">· </span><span>{stateLabel}</span></small>
+          </span>
+        )
 
+        if (lesson.id === lessonToContinue?.id) {
+          return <div key={lesson.id} className={rowClass}>{copy}</div>
+        }
+
+        const action = status === 'completed' ? 'Revoir' : status === 'in-progress' ? 'Repartir du début' : 'Commencer'
         return (
           <Link
             key={lesson.id}
             href={`/parcours/${lesson.id}`}
-            className={`path-lesson${isRecommended ? ' is-recommended' : ''}${status ? ` is-${status}` : ''}`}
+            className={rowClass}
+            aria-label={`Leçon ${lesson.index}, ${lesson.unitTitle}, ${lesson.mots.length} mots. ${stateLabel}. ${action}`}
           >
-            <span className="path-lesson-icon" aria-hidden="true">
-              {status ? STATUS_ICONS[status] : '○'}
-            </span>
-            <span className="path-lesson-copy">
-              <strong>Leçon {lesson.index}</strong>
-              <small>{lesson.mots.length} mots</small>
-            </span>
-            <span className="path-lesson-status">
-              {isRecommended && status !== 'maitrisee'
-                ? authenticated && status === 'en-cours' ? 'À reprendre' : 'Recommandée'
-                : status ? STATUS_LABELS[status] : 'Disponible'}
-              {authenticated && progressionAvailable && progress.seen > 0 && status !== 'maitrisee' && (
-                <small>{progress.seen}/{progress.total} vus</small>
-              )}
-            </span>
+            {copy}
+            <span className="path-lesson-action">{action} <span aria-hidden="true">→</span></span>
           </Link>
         )
       })}
@@ -150,157 +162,142 @@ export default function ParcoursOverview({
     })
   }
 
-  const toggleFullProgram = () => {
-    setOpenUnitIds(allUnitsOpen ? new Set() : new Set(otherUnits.map((unit) => unit.id)))
-  }
-
   return (
     <section className="path-content" aria-labelledby="path-title">
       <header className="path-intro">
-        <div>
-          <p className="path-eyebrow">Mon parcours</p>
-          <h2 id="path-title" className="path-title">Prochaine étape</h2>
-        </div>
+        <h2 id="path-title" className="path-title" tabIndex={-1}>Mon parcours</h2>
 
         <div className="path-level-picker">
           <div className="path-level-current">
-            <span>Niveau : <strong>{LEVEL_LABELS[section.id]}</strong></span>
+            <span>Niveau <strong>{LEVEL_LABELS[section.id]}</strong></span>
             <button
+              ref={levelToggleRef}
               type="button"
               className="path-level-toggle"
               aria-expanded={levelPickerOpen}
               aria-controls="path-level-options"
               onClick={() => setLevelPickerOpen((open) => !open)}
             >
-              {levelPickerOpen ? 'Fermer' : 'Changer'}
+              {levelPickerOpen ? 'Fermer le choix du niveau' : 'Changer de niveau'}
             </button>
           </div>
-          {levelPickerOpen && (
-            <div id="path-level-options" className="path-level-options" aria-label="Choisir le niveau du parcours">
-              {NIVEAUX.map((niveau) => (
-                <Link
-                  key={niveau}
-                  href={`/parcours?niveau=${niveau}`}
-                  className={`path-level-link${section.id === niveau ? ' is-active' : ''}`}
-                  aria-current={section.id === niveau ? 'page' : undefined}
-                  onClick={() => setLevelPickerOpen(false)}
-                >
-                  {LEVEL_LABELS[niveau]}
-                </Link>
-              ))}
-            </div>
-          )}
+          <div id="path-level-options" className="path-level-options" role="group" aria-label="Choisir le niveau du parcours" hidden={!levelPickerOpen}>
+            {NIVEAUX.map((niveau) => (
+              <Link
+                key={niveau}
+                href={`/parcours?niveau=${niveau}`}
+                className={`path-level-link${section.id === niveau ? ' is-active' : ''}`}
+                aria-current={section.id === niveau ? 'page' : undefined}
+                onNavigate={() => {
+                  setLevelPickerOpen(false)
+                  levelToggleRef.current?.focus({ preventScroll: true })
+                }}
+              >
+                {LEVEL_LABELS[niveau]}
+              </Link>
+            ))}
+          </div>
         </div>
       </header>
 
       <article className="path-continue-card">
         <div className="path-continue-copy">
-          <p className="path-continue-eyebrow">{continueLabel}</p>
+          <p className="path-continue-eyebrow">{levelCompleted ? 'Niveau terminé' : isInProgress ? 'Leçon en cours' : suggestionCopy.heading}</p>
           <h3>
-            {lessonToContinue.unitTitle}
-            <span> · Leçon {lessonToContinue.index}</span>
+            {lessonToContinue ? lessonToContinue.unitTitle : LEVEL_LABELS[section.id]}
+            {lessonToContinue && <span>Leçon {lessonToContinue.index}</span>}
           </h3>
-          <p>
-            {lessonToContinue.mots.length} mots
-            {authenticated && progressionAvailable && lessonStatus(lessonToContinue) && (
-              <><span aria-hidden="true"> · </span>{STATUS_LABELS[lessonStatus(lessonToContinue) as LessonStatus]}</>
-            )}
-          </p>
+          {lessonToContinue && (
+            <p>
+              {lessonToContinue.mots.length} mots
+              {!isInProgress && (
+                <><span aria-hidden="true"> · </span>{progressReady ? STATUS_LABELS[lessonStatus(lessonToContinue)] : 'Chargement du suivi…'}</>
+              )}
+            </p>
+          )}
+          {!isInProgress && suggestionCopy.detail && <p className="path-recommendation-note">{suggestionCopy.detail}</p>}
         </div>
-        <Link href={`/parcours/${lessonToContinue.id}`} className="path-primary-action">
+        <Link href={continueHref} className="path-primary-action">
           {continueLabel} <span aria-hidden="true">→</span>
         </Link>
       </article>
 
-      {!authenticated && (
-        <p className="path-info" role="note">
-          Progression conservée sur cet appareil. Connectez-vous pour la synchroniser.
-        </p>
-      )}
-
-      {authenticated && !progressionAvailable && (
-        <p className="path-info path-info-warning" role="status">
-          Votre progression ne peut pas être chargée pour le moment. Toutes les leçons restent accessibles.
-        </p>
-      )}
-
-      <div className="path-units path-current-unit">
-        {activeUnit && (
-          <section className="path-unit is-current" aria-labelledby={`${activeUnit.id}-title`}>
-            <header className="path-unit-header">
-              <div>
-                <p className="path-unit-kicker">Unité actuelle</p>
-                <h3 id={`${activeUnit.id}-title`}>{activeUnit.title}</h3>
-              </div>
-              <span>
-                {authenticated && progressionAvailable
-                  ? `${activeUnit.lessons.filter((lesson) => lessonStatus(lesson) === 'maitrisee').length} sur ${activeUnit.lessons.length} maîtrisées`
-                  : `Leçon ${lessonToContinue.index} sur ${activeUnit.lessons.length}`}
-              </span>
-            </header>
-            {renderLessonList(activeUnit.lessons)}
-          </section>
-        )}
-      </div>
-
       <section className="path-level-progress" aria-label={`Progression du niveau ${LEVEL_LABELS[section.id]}`}>
-        <div>
-          <p className="path-section-eyebrow">Progression du niveau</p>
-          <strong>{LEVEL_LABELS[section.id]}</strong>
-        </div>
-        {authenticated && progressionAvailable ? (
-          <p>
-            <strong>{masteredWords}</strong> mot{masteredWords > 1 ? 's' : ''} maîtrisé{masteredWords > 1 ? 's' : ''} sur {sectionWords.length}
-            <span>{masteredLessons} leçon{masteredLessons > 1 ? 's' : ''} maîtrisée{masteredLessons > 1 ? 's' : ''} sur {sectionLessons.length}</span>
+        <div className="path-level-progress-heading">
+          <h3>Progression</h3>
+          <p id="path-progress-count" className="path-level-progress-count" aria-live="polite">
+            {progressReady ? <><strong>{levelProgress.completed} / {levelProgress.total}</strong> leçons terminées</> : 'Chargement du suivi…'}
           </p>
-        ) : (
-          <p>{sectionWords.length} mots · {sectionLessons.length} leçons</p>
+        </div>
+        <div
+          className="path-level-progress-track"
+          role="progressbar"
+          aria-label={`Leçons terminées du niveau ${LEVEL_LABELS[section.id]}`}
+          aria-valuemin={0}
+          aria-valuemax={levelProgress.total}
+          aria-valuenow={progressReady ? levelProgress.completed : undefined}
+          aria-valuetext={progressReady ? formatLessonCompletion(levelProgress.completed, levelProgress.total) : 'Chargement du suivi'}
+        >
+          <div style={{ width: `${progressReady ? levelProgress.percent : 0}%` }} />
+        </div>
+        <p className="path-level-progress-note" role="note">
+          {progressReady && !isLessonProgressPersistent(userId)
+            ? 'Le stockage local est indisponible : votre progression dans les leçons reste disponible uniquement dans cet onglet.'
+            : 'Le suivi de vos leçons est conservé dans ce navigateur.'}
+        </p>
+        {userId && !progressionAvailable && (
+          <p className="path-info-warning" role="status">Le suivi des mots est temporairement indisponible. Les leçons restent accessibles.</p>
         )}
       </section>
 
       <section className="path-program" aria-labelledby="path-program-title">
-        <div className="path-section-heading">
-          <div>
-            <p className="path-section-eyebrow">Programme</p>
-            <h3 id="path-program-title">Le reste du parcours</h3>
-          </div>
-          {otherUnits.length > 0 && (
-            <button type="button" className="path-program-toggle" onClick={toggleFullProgram}>
-              {allUnitsOpen ? 'Réduire le programme' : 'Voir tout le programme'}
-            </button>
-          )}
-        </div>
-
-        <div className="path-units path-units-compact">
+        <h3 id="path-program-title" className="path-program-title">Programme</h3>
+        <div className="path-units">
           {section.units.map((unit, unitIndex) => {
-            if (unitIndex === activeUnitIndex) return null
+            if (unitIndex === activeUnitIndex) {
+              const completed = unit.lessons.filter(lesson => lessonStatus(lesson) === 'completed').length
+              return (
+                <section key={unit.id} className="path-unit path-current-unit is-current" aria-labelledby={`${unit.id}-title`}>
+                  <header className="path-unit-header">
+                    <div>
+                      <p className="path-unit-kicker">Unité {unitIndex + 1}{!levelCompleted && ' · Actuelle'}</p>
+                      <h4 id={`${unit.id}-title`}>{unit.title}</h4>
+                    </div>
+                    <span>
+                      {progressReady ? formatLessonCompletion(completed, unit.lessons.length) : `${unit.lessons.length} ${lessonLabel(unit.lessons.length)}`}
+                    </span>
+                  </header>
+                  {renderLessonList(unit.lessons)}
+                </section>
+              )
+            }
             const isOpen = openUnitIds.has(unit.id)
-            const unitLabel = unitIndex < activeUnitIndex ? 'Unité précédente' : 'Unité suivante'
+            const toggleLabel = getUnitToggleLabel(unit.lessons.length, isOpen)
 
             return (
-              <section key={unit.id} className={`path-unit path-unit-compact${unitIndex < activeUnitIndex ? ' is-previous' : ' is-next'}`}>
-                <button
-                  type="button"
-                  className="path-unit-summary"
-                  aria-expanded={isOpen}
-                  aria-controls={`${unit.id}-lessons`}
-                  onClick={() => toggleUnit(unit.id)}
-                >
-                  <span>
-                    <small>{unitLabel}</small>
-                    <strong>{unit.title}</strong>
-                  </span>
-                  <span className="path-unit-summary-meta">
-                    {unit.lessons.length} leçon{unit.lessons.length > 1 ? 's' : ''}
-                    <span className="path-unit-summary-action">{isOpen ? 'Masquer' : 'Voir'}</span>
-                    <span className="path-unit-chevron" aria-hidden="true">⌄</span>
-                  </span>
-                </button>
-                {isOpen && (
-                  <div id={`${unit.id}-lessons`}>
-                    {renderLessonList(unit.lessons)}
-                  </div>
-                )}
+              <section key={unit.id} className="path-unit" aria-labelledby={`${unit.id}-heading`}>
+                <h4 id={`${unit.id}-heading`}>
+                  <button
+                    type="button"
+                    className="path-unit-summary"
+                    aria-expanded={isOpen}
+                    aria-controls={`${unit.id}-lessons`}
+                    aria-label={`Unité ${unitIndex + 1}, ${unit.title}, ${unit.lessons.length} ${lessonLabel(unit.lessons.length)}. ${toggleLabel}`}
+                    onClick={() => toggleUnit(unit.id)}
+                  >
+                    <span>
+                      <small>Unité {unitIndex + 1}</small>
+                      <strong>{unit.title}</strong>
+                    </span>
+                    <span className="path-unit-summary-meta">
+                      <span>{unit.lessons.length} {lessonLabel(unit.lessons.length)}</span>
+                      <svg className="path-unit-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6" /></svg>
+                    </span>
+                  </button>
+                </h4>
+                <div id={`${unit.id}-lessons`} hidden={!isOpen}>
+                  {renderLessonList(unit.lessons)}
+                </div>
               </section>
             )
           })}
@@ -313,7 +310,7 @@ export default function ParcoursOverview({
           <h3>Le lexique complet reste disponible.</h3>
         </div>
         <Link href="/apprendre" className="path-secondary-action">
-          Explorer les 182 mots <span aria-hidden="true">→</span>
+          Explorer les {lexiconWordCount} mots <span aria-hidden="true">→</span>
         </Link>
       </aside>
     </section>

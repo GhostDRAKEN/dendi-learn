@@ -1,3 +1,4 @@
+import { createLessonExercises } from '@/lib/lesson-exercises'
 import { notFound } from 'next/navigation'
 import GuidedLesson from '../../components/GuidedLesson'
 import { createClient } from '@/lib/supabase/server'
@@ -30,16 +31,20 @@ export default async function GuidedLessonPage({
     )
   }
 
-  const lessons = flattenLessons(buildCurriculum(mots as CurriculumMot[]))
+  const curriculum = buildCurriculum(mots as CurriculumMot[])
+  const lessons = flattenLessons(curriculum)
   const lessonIndex = lessons.findIndex((lesson) => lesson.id === lessonId)
   if (lessonIndex < 0) notFound()
 
   const lesson = lessons[lessonIndex]
-  const nextLesson = lessons[lessonIndex + 1] ?? null
+  const unitIndex = curriculum.find(section => section.id === lesson.niveau)?.units.findIndex(unit => unit.id === lesson.unitId) ?? -1
+  const nextLesson = lessons.slice(lessonIndex + 1).find((item) => item.mots.length > 0) ?? null
 
   return (
     <GuidedLesson
       lesson={lesson}
+      unitNumber={unitIndex >= 0 ? unitIndex + 1 : undefined}
+      unitLessonIds={lessons.filter(item => item.unitId === lesson.unitId && createLessonExercises(item).test.length > 0).map(item => item.id)}
       nextLesson={nextLesson}
       userId={authData.user?.id ?? null}
     />

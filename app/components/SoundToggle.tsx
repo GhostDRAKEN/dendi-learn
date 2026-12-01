@@ -10,9 +10,9 @@ export default function SoundToggle({ compact = false }: { compact?: boolean }) 
       type="button"
       className={`site-nav-action site-sound-toggle${compact ? ' sound-toggle-compact' : ''}`}
       onClick={toggleSound}
-      aria-label={soundEnabled ? 'Désactiver le son' : 'Activer le son'}
+      aria-label={soundEnabled ? 'Désactiver les sons d’interface' : 'Activer les sons d’interface'}
       aria-pressed={soundEnabled}
-      title={soundEnabled ? 'Son activé' : 'Son désactivé'}
+      title="Active ou désactive les sons des réponses et des célébrations."
     >
       <span className="sound-toggle-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24">
@@ -27,7 +27,7 @@ export default function SoundToggle({ compact = false }: { compact?: boolean }) 
           )}
         </svg>
       </span>
-      <span className="sound-toggle-label">{soundEnabled ? 'Son' : 'Muet'}</span>
+      <span className="sound-toggle-label">Sons d’interface</span>
     </button>
   )
 }
