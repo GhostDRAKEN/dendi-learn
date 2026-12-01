@@ -1,9 +1,9 @@
 word_id,fr,dendi,phonetique,categorie,niveau,variant_region,source,linguistic_validated,validated_by,needs_review,review_reasons,phonetic_status,has_audio,audio_count
 15,Au revoir,À cí demsu !,A chi demsu !,Salutations,debutant,,,,,true,"[""dendi_multiple_translations"",""shared_phonetic""]",present,false,0
-32,Mercredi,Làaruba,Laar-rouba,temps__semaine,intermediaire,,,,,false,[],present,false,0
-63,L'oeil,Moon,Moon,corps,avance,,,,,false,[],present,false,0
+32,Mercredi,Làaruba,Laar-rouba,temps__semaine,intermediaire,,,,,false,[],present,true,1
+63,L'oeil,Moon,Moon,corps,avance,,,,,false,[],present,true,1
 64,Les sourcils,Moo-baasi yo/Moo sabou yo,Moo-baasi yo/Moo saabu,corps,avance,,,,,true,"[""possible_variant_separator""]",present,false,0
-69,La côte,tchèro,Tchèro,corps,avance,,,,,false,[],present,false,0
+69,La côte,tchèro,Tchèro,corps,avance,,,,,false,[],present,true,1
 76,Le poignet,Kammè jindè,Kammè jinde,corps,avance,,,,,false,[],present,false,0
 83,Le genou,Cɛnnɛ,Cènne,corps,avance,,,,,false,[],present,false,0
 93,Le ventre,Gundè,Goundè,corps,avance,,,,,false,[],present,false,0

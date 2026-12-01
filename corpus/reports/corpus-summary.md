@@ -8,14 +8,14 @@ Rapport dérivé reproductible. Les sources de production sont lues sans modific
 - Entrées lexicales exploitables : 181
 - Entrées avec phonétique : 181
 - Entrées sans phonétique : 0
-- Mots avec au moins un audio : 27
-- Nombre total d'audios : 27
+- Mots avec au moins un audio : 47
+- Nombre total d'audios : 47
 - Nombre de locuteurs techniques : 1
-- Couverture audio : 14.9171 %
+- Couverture audio : 25.9669 %
 - Entrées linguistiquement validées : 0
 - Entrées à revoir : 28
 
-Enregistrements détectés dans le manifeste (défaut + alternatives) : 27.
+Enregistrements détectés dans le manifeste (défaut + alternatives) : 47.
 Le pilote est un fichier de suivi ; il ne limite pas les audios exportés.
 
 ## Exclusions explicites
@@ -26,37 +26,37 @@ Le pilote est un fichier de suivi ; il ne limite pas les audios exportés.
 
 | Groupe | Entrées | Avec audio | À revoir |
 | --- | ---: | ---: | ---: |
-| Salutations | 18 | 12 | 7 |
-| corps | 54 | 0 | 15 |
+| Salutations | 18 | 13 | 7 |
+| corps | 54 | 12 | 15 |
 | couleurs | 6 | 6 | 0 |
 | noms | 26 | 0 | 3 |
 | prepositions | 19 | 0 | 2 |
 | temps__journee | 5 | 5 | 0 |
 | temps__mois | 12 | 0 | 0 |
 | temps__repere | 4 | 4 | 0 |
-| temps__semaine | 7 | 0 | 0 |
+| temps__semaine | 7 | 7 | 0 |
 | verbes | 30 | 0 | 1 |
 
 ## Répartition par niveau
 
 | Groupe | Entrées | Avec audio | À revoir |
 | --- | ---: | ---: | ---: |
-| avance | 80 | 0 | 18 |
-| debutant | 33 | 27 | 7 |
-| intermediaire | 68 | 0 | 3 |
+| avance | 80 | 12 | 18 |
+| debutant | 33 | 28 | 7 |
+| intermediaire | 68 | 7 | 3 |
 
 ## Locuteurs techniques
 
 | ID technique | Audios | Durée totale (s) |
 | --- | ---: | ---: |
-| spk001 | 27 | 62.560 |
+| spk001 | 47 | 113.680 |
 
 Aucune identité, région, information démographique ou autorisation de diffusion n’est déduite de ces IDs.
 
 ## Présence audio
 
-- Avec audio : 27.
-- Sans audio : 154.
+- Avec audio : 47.
+- Sans audio : 134.
 
 ## Points à revoir
 

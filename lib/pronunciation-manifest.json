@@ -9,6 +9,11 @@
     "speakerId": "spk001",
     "format": "wav"
   },
+  "5": {
+    "path": "/audio/dendi/ddn_005_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
   "6": {
     "path": "/audio/dendi/ddn_006_spk001.wav",
     "speakerId": "spk001",
@@ -101,6 +106,101 @@
   },
   "29": {
     "path": "/audio/dendi/ddn_029_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "30": {
+    "path": "/audio/dendi/ddn_030_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "31": {
+    "path": "/audio/dendi/ddn_031_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "32": {
+    "path": "/audio/dendi/ddn_032_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "33": {
+    "path": "/audio/dendi/ddn_033_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "34": {
+    "path": "/audio/dendi/ddn_034_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "35": {
+    "path": "/audio/dendi/ddn_035_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "36": {
+    "path": "/audio/dendi/ddn_036_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "49": {
+    "path": "/audio/dendi/ddn_049_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "51": {
+    "path": "/audio/dendi/ddn_051_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "52": {
+    "path": "/audio/dendi/ddn_052_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "54": {
+    "path": "/audio/dendi/ddn_054_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "59": {
+    "path": "/audio/dendi/ddn_059_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "60": {
+    "path": "/audio/dendi/ddn_060_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "61": {
+    "path": "/audio/dendi/ddn_061_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "62": {
+    "path": "/audio/dendi/ddn_062_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "63": {
+    "path": "/audio/dendi/ddn_063_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "65": {
+    "path": "/audio/dendi/ddn_065_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "66": {
+    "path": "/audio/dendi/ddn_066_spk001.wav",
+    "speakerId": "spk001",
+    "format": "wav"
+  },
+  "69": {
+    "path": "/audio/dendi/ddn_069_spk001.wav",
     "speakerId": "spk001",
     "format": "wav"
   },

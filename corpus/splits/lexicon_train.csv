@@ -3,7 +3,7 @@ word_id,fr,dendi,phonetique,categorie,niveau,variant_region,source,linguistic_va
 2,Bonjour (après-midi),Fɔɔ nna zari !,Fo nna zari !,Salutations,debutant,,,,,false,[],present,true,1
 3,Bonsoir,Fɔɔ nna wìcírì !,Fo nna wiciri !,Salutations,debutant,,,,,true,"[""shared_phonetic""]",present,false,0
 4,Bonne nuit,Fɔɔ nna cíinì !,Fo nna wiciri !,Salutations,debutant,,,,,true,"[""shared_phonetic""]",present,false,0
-5,Salut / Coucou,Fɔɔ ,Fo,Salutations,debutant,,,,,true,"[""possible_variant_separator"",""source_characters_or_placeholder""]",present,false,0
+5,Salut / Coucou,Fɔɔ ,Fo,Salutations,debutant,,,,,true,"[""possible_variant_separator"",""source_characters_or_placeholder""]",present,true,1
 7,Je vais bien,Baani,Bani,Salutations,debutant,,,,,false,[],present,true,1
 11,S'il te plaît,Suurù,Souroù,Salutations,debutant,,,,,false,[],present,true,1
 13,Oui,Ô,Ô,Salutations,debutant,,,,,false,[],present,true,1
@@ -18,12 +18,12 @@ word_id,fr,dendi,phonetique,categorie,niveau,variant_region,source,linguistic_va
 27,Demain,Suba,Souba,temps__repere,debutant,,,,,false,[],present,true,1
 28,Avant-hier,Bifó,Bifo,temps__repere,debutant,,,,,false,[],present,true,1
 29,Après-demain,Suba sí,Souba si,temps__repere,debutant,,,,,false,[],present,true,1
-30,Lundi,atɛnin,aténin,temps__semaine,intermediaire,,,,,false,[],present,false,0
-31,Mardi,Talata,Talata,temps__semaine,intermediaire,,,,,false,[],present,false,0
-33,Jeudi,Làamisi,Laamisi,temps__semaine,intermediaire,,,,,false,[],present,false,0
-34,Vendredi,Àruzuma,Arou-zouma,temps__semaine,intermediaire,,,,,false,[],present,false,0
-35,Samedi,Asiibiti,assibiti,temps__semaine,intermediaire,,,,,false,[],present,false,0
-36,Dimanche,Lahadi,Lahadi,temps__semaine,intermediaire,,,,,false,[],present,false,0
+30,Lundi,atɛnin,aténin,temps__semaine,intermediaire,,,,,false,[],present,true,1
+31,Mardi,Talata,Talata,temps__semaine,intermediaire,,,,,false,[],present,true,1
+33,Jeudi,Làamisi,Laamisi,temps__semaine,intermediaire,,,,,false,[],present,true,1
+34,Vendredi,Àruzuma,Arou-zouma,temps__semaine,intermediaire,,,,,false,[],present,true,1
+35,Samedi,Asiibiti,assibiti,temps__semaine,intermediaire,,,,,false,[],present,true,1
+36,Dimanche,Lahadi,Lahadi,temps__semaine,intermediaire,,,,,false,[],present,true,1
 37,Janvier,Dundumaha,Doun-dou-maha,temps__mois,intermediaire,,,,,false,[],present,false,0
 38,Février,Dambaha,Dambaha,temps__mois,intermediaire,,,,,false,[],present,false,0
 39,Mars,Weedɛlha,Wèdèlha,temps__mois,intermediaire,,,,,false,[],present,false,0
@@ -35,20 +35,20 @@ word_id,fr,dendi,phonetique,categorie,niveau,variant_region,source,linguistic_va
 47,Novembre,Kɔɔkaha,Koukaha,temps__mois,intermediaire,,,,,false,[],present,false,0
 48,Décembre,Fumtuha,Foumtouha,temps__mois,intermediaire,,,,,false,[],present,false,0
 50,Le cerveau,Bonnò-lòomì/Bonnò-lòopî,Bonno-loomi/Boon-loopi,corps,avance,,,,,true,"[""possible_variant_separator""]",present,false,0
-51,Les cheveux,Hamini yo,Hamini yo,corps,avance,,,,,false,[],present,false,0
-52,le cou,Jindè,Jinde,corps,avance,,,,,false,[],present,false,0
+51,Les cheveux,Bòn Hânmi,Bôn hanmi,corps,avance,,,,,false,[],present,true,1
+52,le cou,Guinnin,Guinin,corps,avance,,,,,false,[],present,true,1
 53,La gorge,Jindè kòlò/Jindè kòô,Jinde kolo/Jindè kôô,corps,avance,,,,,true,"[""possible_variant_separator""]",present,false,0
-54,Le visage,Mongînîn,Monginin,corps,avance,,,,,false,[],present,false,0
+54,Le visage,Mongînîn,Monginin,corps,avance,,,,,false,[],present,true,1
 55,Le front,Gòosi,Goosi,corps,avance,,,,,true,"[""duplicate_lexical_pair"",""exact_lexical_duplicate"",""shared_phonetic""]",present,false,0
 56,La joue,Jèbèrè/Djèbè,Jèbère/Djèèbè,corps,avance,,,,,true,"[""possible_variant_separator""]",present,false,0
 57,La mâchoire,Djèbè-kinnin,Djèbè-kinnin,corps,avance,,,,,false,[],present,false,0
 58,la gencive,Dîini/Dîin,Diini,corps,avance,,,,,true,"[""possible_variant_separator""]",present,false,0
-59,Le menton,kaabê,Kaabè,corps,avance,,,,,false,[],present,false,0
-60,La barbe,kaabê hamini,Kaabè hamini,corps,avance,,,,,false,[],present,false,0
-61,la langue,Dèllè,Dèllè,corps,avance,,,,,false,[],present,false,0
-62,Le nez,Nuunin,Nounin,corps,avance,,,,,false,[],present,false,0
-65,La lèvre,Mɛɛ-baasi,Mèè-baasi,corps,avance,,,,,false,[],present,false,0
-66,La bouche,Mɛɛ,Mèè,corps,avance,,,,,false,[],present,false,0
+59,Le menton,kaabê,Kaabè,corps,avance,,,,,false,[],present,true,1
+60,La barbe,kaabê Hânmi,Kabè Hanmi,corps,avance,,,,,false,[],present,true,1
+61,la langue,Dèllè,Dèllè,corps,avance,,,,,false,[],present,true,1
+62,Le nez,Nuunin,Nounin,corps,avance,,,,,false,[],present,true,1
+65,La lèvre,Mɛɛ-baasi,Mèè-baasi,corps,avance,,,,,false,[],present,true,1
+66,La bouche,Mɛɛ,Mèè,corps,avance,,,,,false,[],present,true,1
 67,Les dents,Hinjè yo/Hinyin yo,Hinjè yo,corps,avance,,,,,true,"[""possible_variant_separator""]",present,false,0
 68,L'oreille,Hanna/hangan,Hanna/Hangan,corps,avance,,,,,true,"[""possible_variant_separator""]",present,false,0
 70,Le dos,Banna daayi/Baana,Banna daayi,corps,avance,,,,,true,"[""possible_variant_separator""]",present,false,0

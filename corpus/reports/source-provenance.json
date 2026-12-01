@@ -5,7 +5,7 @@
   "source_files": [
     {
       "path": "docs/data/dendi-content-audit.csv",
-      "sha256": "669f9e8e307312612e256ceb8068b584a9489c3521ed1b401a2ee07d90df06fe"
+      "sha256": "314e340b79cc4a2a12af585d5080b432b4bb0bf6a319f2438101d0a164c2794b"
     },
     {
       "path": "docs/data/pronunciation-pilot.csv",
@@ -13,7 +13,7 @@
     },
     {
       "path": "lib/pronunciation-manifest.json",
-      "sha256": "c58de14b6d6e25be6c1e38df6152dab766f02e6b18cdce84982d441145e9f5fc"
+      "sha256": "829187d901cae0e9772bd458a76287d7dc618e6ffe505a7ed7a950963183da92"
     }
   ],
   "pipeline_files": [
@@ -39,6 +39,11 @@
     {
       "audio_path": "public/audio/dendi/ddn_002_spk001.wav",
       "sha256": "ba92c90d26d7eff16979d234f5e64c82ea96b8a2fdc82bbf373f653e0d7d5c08",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_005_spk001.wav",
+      "sha256": "84135dba33737c19ae03fbe465f414707a38c5926ecc94453e04d677e9d7f6b0",
       "excluded_from_speech": false
     },
     {
@@ -134,6 +139,101 @@
     {
       "audio_path": "public/audio/dendi/ddn_029_spk001.wav",
       "sha256": "5ee3530ef8d2f685b1b1178913fb06108ef1c7652d0d3b129d533a2d869ec98b",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_030_spk001.wav",
+      "sha256": "eb69ad3522138e8cf5e99e13aa6773dcfdba26ceafc5fb1f8ee3fa8279489312",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_031_spk001.wav",
+      "sha256": "69a76d4ef46b85f547deb1efde108dfb9035b1af699d930c18981bd81d1e4ca6",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_032_spk001.wav",
+      "sha256": "6af384733d94aa7cc51a70babc3fa2e40de7375015b1dd69d9366b4d32367aaa",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_033_spk001.wav",
+      "sha256": "99ca368c18d5ab4dd64a1af31d29d60fee1c4f70a692763a81db79015a0ee1df",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_034_spk001.wav",
+      "sha256": "eebf6e2caa5400edb4dc93f83359ccaea532f5e647bfac03200ae38f146cc47b",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_035_spk001.wav",
+      "sha256": "1982e36ddf87bb70c366d0fd2772abbb9577aef0ca917c051a8b6ad7b3bc0d3f",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_036_spk001.wav",
+      "sha256": "a8381dc46b428566929ae6d4ef29de4daf0c4ee3a5c146d1f570d8cb826aca7d",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_049_spk001.wav",
+      "sha256": "e2b62e4b4f9e9aa9c5342dd87ec8da26c3e24a34df976c4d1543c201754eda21",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_051_spk001.wav",
+      "sha256": "ca844a1754392f499bbbff2ae67add7234a9af6f36a3c4724fffd3325e9d4c20",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_052_spk001.wav",
+      "sha256": "4615a9b4af591c2af4bcaef66d50441f703689ca4e3ff7d702087f1782adae0d",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_054_spk001.wav",
+      "sha256": "947c708b5c5b0b130ca7445c505dc206611e6de193c7260fbc02ca5cb5dc5de3",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_059_spk001.wav",
+      "sha256": "6cc622ba21f9a2e55f323eb246beeca6c796b09c1a06b94a544d8d58233a8977",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_060_spk001.wav",
+      "sha256": "b497976e725a7f33f42ae4926ccdb1384ef57c0f671887ce2b4545c7ba491933",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_061_spk001.wav",
+      "sha256": "7730e639adbf1f3a178096d83ba93432becb0a0bf49bfbf2e1af301651470adb",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_062_spk001.wav",
+      "sha256": "d885e5b171ff02286ac96f0fbdf154bc9c93910b39f67c73ae19c2066b68db8e",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_063_spk001.wav",
+      "sha256": "c4c8f42070ae854a8afbca806e3e2b8a1d6e5b899ada5da66e4f8480e2219fa6",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_065_spk001.wav",
+      "sha256": "30ee420a1a2535591cc65440c981dfa6f288b30de9132074422b6ba5f9f2c5fa",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_066_spk001.wav",
+      "sha256": "ce9bb30e57648186901457c8bb8b3483787798c4e0abc64940440a94aca6f6af",
+      "excluded_from_speech": false
+    },
+    {
+      "audio_path": "public/audio/dendi/ddn_069_spk001.wav",
+      "sha256": "15a242fc37dca9bf857bec105db462c1a76c2a4d9a389bcd0fdda6d3a978e180",
       "excluded_from_speech": false
     },
     {

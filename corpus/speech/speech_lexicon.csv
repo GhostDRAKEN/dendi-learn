@@ -1,6 +1,7 @@
 utterance_id,word_id,fr,dendi,phonetique,speaker_id,audio_path,audio_format,linguistic_validated,variant_region,duration_seconds,sample_rate,channels,file_size_bytes,needs_review,review_reasons,phonetic_status
 ddn_001_spk001,1,Bonjour (matin),Fɔɔ nna suba !,Fo nna souba !,spk001,public/audio/dendi/ddn_001_spk001.wav,wav,,,3.12,48000,2,599084,false,[],present
 ddn_002_spk001,2,Bonjour (après-midi),Fɔɔ nna zari !,Fo nna zari !,spk001,public/audio/dendi/ddn_002_spk001.wav,wav,,,3.0,48000,2,576044,false,[],present
+ddn_005_spk001,5,Salut / Coucou,Fɔɔ ,Fo,spk001,public/audio/dendi/ddn_005_spk001.wav,wav,,,3.56,48000,2,683564,true,"[""possible_variant_separator"",""source_characters_or_placeholder""]",present
 ddn_006_spk001,6,Comment vas-tu ?,Wɔ kani banni ?,Wo kani banni ?,spk001,public/audio/dendi/ddn_006_spk001.wav,wav,,,3.4,48000,2,652844,false,[],present
 ddn_007_spk001,7,Je vais bien,Baani,Bani,spk001,public/audio/dendi/ddn_007_spk001.wav,wav,,,2.96,48000,2,568364,false,[],present
 ddn_008_spk001,8,Et toi ?,Nï ni,Ni ni,spk001,public/audio/dendi/ddn_008_spk001.wav,wav,,,2.2,48000,2,422444,false,[],present
@@ -20,6 +21,25 @@ ddn_026_spk001,26,Aujourd'hui,Hòn,Hon,spk001,public/audio/dendi/ddn_026_spk001.
 ddn_027_spk001,27,Demain,Suba,Souba,spk001,public/audio/dendi/ddn_027_spk001.wav,wav,,,1.72,48000,2,330284,false,[],present
 ddn_028_spk001,28,Avant-hier,Bifó,Bifo,spk001,public/audio/dendi/ddn_028_spk001.wav,wav,,,1.84,48000,2,353324,false,[],present
 ddn_029_spk001,29,Après-demain,Suba sí,Souba si,spk001,public/audio/dendi/ddn_029_spk001.wav,wav,,,1.96,48000,2,376364,false,[],present
+ddn_030_spk001,30,Lundi,atɛnin,aténin,spk001,public/audio/dendi/ddn_030_spk001.wav,wav,,,3.76,48000,2,721964,false,[],present
+ddn_031_spk001,31,Mardi,Talata,Talata,spk001,public/audio/dendi/ddn_031_spk001.wav,wav,,,3.16,48000,2,606764,false,[],present
+ddn_032_spk001,32,Mercredi,Làaruba,Laar-rouba,spk001,public/audio/dendi/ddn_032_spk001.wav,wav,,,3.24,48000,2,622124,false,[],present
+ddn_033_spk001,33,Jeudi,Làamisi,Laamisi,spk001,public/audio/dendi/ddn_033_spk001.wav,wav,,,3.32,48000,2,637484,false,[],present
+ddn_034_spk001,34,Vendredi,Àruzuma,Arou-zouma,spk001,public/audio/dendi/ddn_034_spk001.wav,wav,,,3.44,48000,2,660524,false,[],present
+ddn_035_spk001,35,Samedi,Asiibiti,assibiti,spk001,public/audio/dendi/ddn_035_spk001.wav,wav,,,2.4,48000,2,460844,false,[],present
+ddn_036_spk001,36,Dimanche,Lahadi,Lahadi,spk001,public/audio/dendi/ddn_036_spk001.wav,wav,,,2.72,48000,2,522284,false,[],present
+ddn_049_spk001,49,La tête,Bòn,Bôn,spk001,public/audio/dendi/ddn_049_spk001.wav,wav,,,2.72,48000,2,522284,false,[],present
+ddn_051_spk001,51,Les cheveux,Bòn Hânmi,Bôn hanmi,spk001,public/audio/dendi/ddn_051_spk001.wav,wav,,,2.52,48000,2,483884,false,[],present
+ddn_052_spk001,52,le cou,Guinnin,Guinin,spk001,public/audio/dendi/ddn_052_spk001.wav,wav,,,1.92,48000,2,368684,false,[],present
+ddn_054_spk001,54,Le visage,Mongînîn,Monginin,spk001,public/audio/dendi/ddn_054_spk001.wav,wav,,,2.52,48000,2,483884,false,[],present
+ddn_059_spk001,59,Le menton,kaabê,Kaabè,spk001,public/audio/dendi/ddn_059_spk001.wav,wav,,,2.28,48000,2,437804,false,[],present
+ddn_060_spk001,60,La barbe,kaabê Hânmi,Kabè Hanmi,spk001,public/audio/dendi/ddn_060_spk001.wav,wav,,,2.24,48000,2,430124,false,[],present
+ddn_061_spk001,61,la langue,Dèllè,Dèllè,spk001,public/audio/dendi/ddn_061_spk001.wav,wav,,,2.2,48000,2,422444,false,[],present
+ddn_062_spk001,62,Le nez,Nuunin,Nounin,spk001,public/audio/dendi/ddn_062_spk001.wav,wav,,,1.92,48000,2,368684,false,[],present
+ddn_063_spk001,63,L'oeil,Moon,Moon,spk001,public/audio/dendi/ddn_063_spk001.wav,wav,,,1.52,48000,2,291884,false,[],present
+ddn_065_spk001,65,La lèvre,Mɛɛ-baasi,Mèè-baasi,spk001,public/audio/dendi/ddn_065_spk001.wav,wav,,,2.24,48000,2,430124,false,[],present
+ddn_066_spk001,66,La bouche,Mɛɛ,Mèè,spk001,public/audio/dendi/ddn_066_spk001.wav,wav,,,1.48,48000,2,284204,false,[],present
+ddn_069_spk001,69,La côte,tchèro,Tchèro,spk001,public/audio/dendi/ddn_069_spk001.wav,wav,,,1.96,48000,2,376364,false,[],present
 ddn_188_spk001,188,Noir,Íbi,Ibi,spk001,public/audio/dendi/ddn_188_spk001.wav,wav,,,1.84,48000,2,353324,false,[],present
 ddn_189_spk001,189,Blanc,Íkpaare,Ikpaarè,spk001,public/audio/dendi/ddn_189_spk001.wav,wav,,,1.52,48000,2,291884,false,[],present
 ddn_190_spk001,190,Rouge,Ícíre,Itsire,spk001,public/audio/dendi/ddn_190_spk001.wav,wav,,,1.68,48000,2,322604,false,[],present
